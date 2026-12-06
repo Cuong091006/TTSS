@@ -9,10 +9,10 @@ const int SEED_MAC_DINH_HISTOGRAM = 42;
 
 void sinhDuLieuNgauNhien(long long kichThuoc, double giaTriNhoNhat, double giaTriLonNhat, unsigned int id, vector<double>& vectorKetQua) {
     if (kichThuoc <= 0) {
-        throw invalid_argument("Kich thuoc vector phai lon hon 0.");
+        throw invalid_argument("Loi: Kich thuoc vector phai lon hon 0.");
     }
     if (giaTriNhoNhat > giaTriLonNhat) {
-        throw invalid_argument("Gia tri nho nhat khong duoc lon hon gia tri lon nhat.");
+        throw invalid_argument("Loi: Gia tri nho nhat khong duoc lon hon gia tri lon nhat.");
     }
     vectorKetQua.resize((size_t)kichThuoc);
     // Dùng id để cố định vector: cùng id thì sinh ra cùng dữ liệu.
@@ -25,10 +25,10 @@ void sinhDuLieuNgauNhien(long long kichThuoc, double giaTriNhoNhat, double giaTr
 
 void sinhDuLieuHistogram(long long kichThuocDuLieu, const string& loaiPhanPhoi, unsigned int id, vector<int>& duLieuDauRa) {
     if (kichThuocDuLieu <= 0) {
-        throw invalid_argument("Kich thuoc du lieu phai lon hon 0.");
+        throw invalid_argument("Loi: Kich thuoc du lieu phai lon hon 0.");
     }
     if (loaiPhanPhoi != "uniform" && loaiPhanPhoi != "skewed") {
-        throw invalid_argument("LoaiPhanPhoi chi nhan uniform hoac skewed.");
+        throw invalid_argument("Loi: LoaiPhanPhoi chi nhan uniform hoac skewed.");
     }
     duLieuDauRa.resize((size_t)kichThuocDuLieu);
     mt19937_64 boSinhNgauNhien(id);
