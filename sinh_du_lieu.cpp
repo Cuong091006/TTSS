@@ -5,7 +5,7 @@
 
 using namespace std;
 
-const int SEED_MAC_DINH_HISTOGRAM = 42;
+const unsigned int SEED_MAC_DINH_HISTOGRAM = 42;
 
 void sinhDuLieuNgauNhien(long long kichThuoc, double giaTriNhoNhat, double giaTriLonNhat, unsigned int id, vector<double>& vectorKetQua) {
     if (kichThuoc <= 0) {
@@ -14,12 +14,12 @@ void sinhDuLieuNgauNhien(long long kichThuoc, double giaTriNhoNhat, double giaTr
     if (giaTriNhoNhat > giaTriLonNhat) {
         throw invalid_argument("Loi: Gia tri nho nhat khong duoc lon hon gia tri lon nhat.");
     }
-    vectorKetQua.resize((size_t)kichThuoc);
+    vectorKetQua.resize(kichThuoc);
     // Dùng id để cố định vector: cùng id thì sinh ra cùng dữ liệu.
     mt19937_64 boSinhNgauNhien(id);
     uniform_real_distribution<double> phanPhoiDeu(giaTriNhoNhat, giaTriLonNhat);
     for (long long i = 0; i < kichThuoc; i++) {
-        vectorKetQua[(size_t)i] = phanPhoiDeu(boSinhNgauNhien);
+        vectorKetQua[i] = phanPhoiDeu(boSinhNgauNhien);
     }
 }
 
@@ -30,7 +30,7 @@ void sinhDuLieuHistogram(long long kichThuocDuLieu, const string& loaiPhanPhoi, 
     if (loaiPhanPhoi != "uniform" && loaiPhanPhoi != "skewed") {
         throw invalid_argument("Loi: LoaiPhanPhoi chi nhan uniform hoac skewed.");
     }
-    duLieuDauRa.resize((size_t)kichThuocDuLieu);
+    duLieuDauRa.resize(kichThuocDuLieu);
     mt19937_64 boSinhNgauNhien(id);
     if (loaiPhanPhoi == "skewed") {
         // Lệch: 80% giá trị dồn vào 0..31 để làm rõ tranh chấp atomic,
@@ -39,16 +39,16 @@ void sinhDuLieuHistogram(long long kichThuocDuLieu, const string& loaiPhanPhoi, 
         uniform_int_distribution<int> phanPhoiRong(0, 255);
         uniform_real_distribution<double> xacSuat(0.0, 1.0);
         for (long long i = 0; i < kichThuocDuLieu; i++) {
-            duLieuDauRa[(size_t)i] = (xacSuat(boSinhNgauNhien) < 0.8) ? phanPhoiHep(boSinhNgauNhien) : phanPhoiRong(boSinhNgauNhien);
+            duLieuDauRa[i] = (xacSuat(boSinhNgauNhien) < 0.8) ? phanPhoiHep(boSinhNgauNhien) : phanPhoiRong(boSinhNgauNhien);
         }
     } else {
         uniform_int_distribution<int> phanPhoiDeu(0, 255);
         for (long long i = 0; i < kichThuocDuLieu; i++) {
-            duLieuDauRa[(size_t)i] = phanPhoiDeu(boSinhNgauNhien);
+            duLieuDauRa[i] = phanPhoiDeu(boSinhNgauNhien);
         }
     }
 }
 
 void sinhDuLieuHistogram(long long kichThuocDuLieu, const string& loaiPhanPhoi, vector<int>& duLieuDauRa) {
-    sinhDuLieuHistogram(kichThuocDuLieu, loaiPhanPhoi, (unsigned int)SEED_MAC_DINH_HISTOGRAM, duLieuDauRa);
+    sinhDuLieuHistogram(kichThuocDuLieu, loaiPhanPhoi, SEED_MAC_DINH_HISTOGRAM, duLieuDauRa);
 }
