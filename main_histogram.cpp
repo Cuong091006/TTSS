@@ -38,12 +38,12 @@ double tinhDoLechChuan(const vector<double>& cacGiaTri) {
     for (double giaTri : cacGiaTri) {
         tong += giaTri;
     }
-    double trungBinh = tong / (double)cacGiaTri.size();
+    double trungBinh = tong / cacGiaTri.size();
     double tongBinhPhuongSaiSo = 0.0;
     for (double giaTri : cacGiaTri) {
         tongBinhPhuongSaiSo += (giaTri - trungBinh) * (giaTri - trungBinh);
     }
-    return sqrt(tongBinhPhuongSaiSo / (double)(cacGiaTri.size() - 1));
+    return sqrt(tongBinhPhuongSaiSo / (cacGiaTri.size() - 1));
 }
 
 void kiemTraKetQua(const vector<long long>& ketQuaChuan, const vector<long long>& ketQuaKiemTra, long long kichThuocDuLieu) {

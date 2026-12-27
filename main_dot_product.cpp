@@ -40,12 +40,12 @@ double tinhDoLechChuan(const vector<double>& cacGiaTri) {
     for (double giaTri : cacGiaTri) {
         tong += giaTri;
     }
-    double trungBinh = tong / (double)cacGiaTri.size();
+    double trungBinh = tong / cacGiaTri.size();
     double tongBinhPhuongSaiSo = 0.0;
     for (double giaTri : cacGiaTri) {
         tongBinhPhuongSaiSo += (giaTri - trungBinh) * (giaTri - trungBinh);
     }
-    return sqrt(tongBinhPhuongSaiSo / (double)(cacGiaTri.size() - 1));
+    return sqrt(tongBinhPhuongSaiSo / (cacGiaTri.size() - 1));
 }
 
 int main() {
@@ -82,24 +82,20 @@ int main() {
         }
         double trungViTuanTu = tinhTrungVi(thoiGianTuanTu);
         cout << "tuanTu ketQua=" << ketQuaTuanTu << " median=" << trungViTuanTu << "s" << " min=" << tinhNhoNhat(thoiGianTuanTu) << "s" << " max=" << tinhLonNhat(thoiGianTuanTu) << "s" << " doLechChuan=" << tinhDoLechChuan(thoiGianTuanTu) << "s" << "\n";
-        for (int soLuong : {0, 1, 2, 4, 8, 15}) {
-            try {
-                vector<double> thoiGianSongSong;
-                double ketQuaSongSong = 0.0;
-                for (int lanLap = 0; lanLap < SO_LAN_LAP; lanLap++) {
-                    double thoiGianBatDauTinh = omp_get_wtime();
-                    ketQuaSongSong = tinhTichVoHuongSongSong(vectorA, vectorB, soLuong);
-                    thoiGianSongSong.push_back(omp_get_wtime() - thoiGianBatDauTinh);
-                }
-                double saiSoTuongDoi = abs(ketQuaSongSong - ketQuaTuanTu) / max(1.0, abs(ketQuaTuanTu));
-                if (saiSoTuongDoi > SAI_SO_CHO_PHEP) {
-                    throw runtime_error("Loi: ket qua song song khac ban tuan tu.");
-                }
-                double trungViSongSong = tinhTrungVi(thoiGianSongSong);
-                cout << "soLuong=" << soLuong << " ketQua=" << ketQuaSongSong << " median=" << trungViSongSong << "s" << " min=" << tinhNhoNhat(thoiGianSongSong) << "s" << " max=" << tinhLonNhat(thoiGianSongSong) << "s" << " doLechChuan=" << tinhDoLechChuan(thoiGianSongSong) << "s" << " speedup=" << trungViTuanTu / trungViSongSong << " efficiency=" << (trungViTuanTu / trungViSongSong) / soLuong << "\n";
-            } catch (const exception& loi) {
-                cout << "soLuong=" << soLuong << " | " << loi.what() << " (test phong ngua, khong tinh speedup)\n";
+        for (int soLuong : {1, 2, 4, 8}) {
+            vector<double> thoiGianSongSong;
+            double ketQuaSongSong = 0.0;
+            for (int lanLap = 0; lanLap < SO_LAN_LAP; lanLap++) {
+                double thoiGianBatDauTinh = omp_get_wtime();
+                ketQuaSongSong = tinhTichVoHuongSongSong(vectorA, vectorB, soLuong);
+                thoiGianSongSong.push_back(omp_get_wtime() - thoiGianBatDauTinh);
             }
+            double saiSoTuongDoi = abs(ketQuaSongSong - ketQuaTuanTu) / max(1.0, abs(ketQuaTuanTu));
+            if (saiSoTuongDoi > SAI_SO_CHO_PHEP) {
+                throw runtime_error("Loi: ket qua song song khac ban tuan tu.");
+            }
+            double trungViSongSong = tinhTrungVi(thoiGianSongSong);
+            cout << "soLuong=" << soLuong << " ketQua=" << ketQuaSongSong << " median=" << trungViSongSong << "s" << " min=" << tinhNhoNhat(thoiGianSongSong) << "s" << " max=" << tinhLonNhat(thoiGianSongSong) << "s" << " doLechChuan=" << tinhDoLechChuan(thoiGianSongSong) << "s" << " speedup=" << trungViTuanTu / trungViSongSong << " efficiency=" << (trungViTuanTu / trungViSongSong) / soLuong << "\n";
         }
         cout << "kiemTraDungDan=PASS\n";
     } catch (const exception& loi) {

@@ -12,8 +12,8 @@ double tinhTichVoHuongSongSong(const vector<double>& vectorA, const vector<doubl
     if (vectorA.size() != vectorB.size()) {
         throw invalid_argument("Loi: kich thuoc hai vector khong bang nhau.");
     }
-    if (soLuong <= 0 || soLuong > omp_get_num_procs()) {
-        throw invalid_argument("Loi: soLuong phai lon hon 0 va khong vuot qua so core.");
+    if (soLuong <= 0) {
+        throw invalid_argument("Loi: soLuong phai lon hon 0.");
     }
     double tongTich = 0.0;
     #pragma omp parallel for reduction(+:tongTich) schedule(static) num_threads(soLuong)

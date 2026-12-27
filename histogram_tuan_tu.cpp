@@ -1,5 +1,6 @@
 #include "histogram.h"
 #include <stdexcept>
+#include <string>
 
 using namespace std;
 
@@ -10,7 +11,7 @@ long long tinhBin(int giaTri, int soBin) {
     if (giaTri < 0 || giaTri > GIA_TRI_TOI_DA) {
         throw invalid_argument("Loi: giaTri nam ngoai khoang 0->" + to_string(GIA_TRI_TOI_DA) + ".");
     }
-    return (long long)giaTri * soBin / (GIA_TRI_TOI_DA + 1);
+    return 1LL * giaTri * soBin / (GIA_TRI_TOI_DA + 1);
 }
 
 void tinhHistogramTuanTu(const vector<int>& duLieuDauVao, int soBin, vector<long long>& ketQuaHistogram) {
@@ -20,8 +21,8 @@ void tinhHistogramTuanTu(const vector<int>& duLieuDauVao, int soBin, vector<long
     if (soBin <= 0) {
         throw invalid_argument("Loi: soBin phai lon hon 0.");
     }
-    ketQuaHistogram.assign((size_t)soBin, 0);
-    for (long long i = 0; i < duLieuDauVao.size(); i++) {
-        ketQuaHistogram[tinhBin(duLieuDauVao[i], soBin)]++;
+    ketQuaHistogram.assign(soBin, 0);
+    for (int giaTri : duLieuDauVao) {
+        ketQuaHistogram[tinhBin(giaTri, soBin)]++;
     }
 }
