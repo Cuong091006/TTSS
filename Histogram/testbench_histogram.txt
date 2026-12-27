@@ -1,0 +1,78 @@
+========================================================================
+BỘ KỊCH BẢN KIỂM THỬ (TESTBENCH) - BÀI A2: HISTOGRAM SONG SONG
+========================================================================
+Hướng dẫn sử dụng:
+- Chọn 1 kịch bản bên dưới, copy ĐÚNG 2 dòng tham số (không copy dòng chữ [Test ...])
+  dán đè vào file "input_histogram.txt", lưu lại rồi chạy chương trình.
+- Cấu trúc chuẩn (2 dòng):
+  Dòng 1: <kichThuocDuLieu> <soBin> <soLuong> <soLanLap>
+  Dòng 2: <loaiPhanPhoi>   (chỉ điền uniform hoặc skewed)
+========================================================================
+
+--- NHÓM 1: KHẢO SÁT 3 MỨC KÍCH THƯỚC DỮ LIỆU TRÊN PHÂN PHỐI ĐỀU (UNIFORM) ---
+
+[Test 1.1 - Mức nhỏ (10M phần tử), 256 bin, 4 luồng, lặp 5 lần]
+10000000 256 4 5
+uniform
+
+[Test 1.2 - Mức trung bình (100M phần tử), 256 bin, 8 luồng, lặp 5 lần]
+100000000 256 8 5
+uniform
+
+[Test 1.3 - Mức lớn (500M phần tử ~ 2.0 GB RAM), 256 bin, 8 luồng, lặp 5 lần]
+500000000 256 8 5
+uniform
+
+
+--- NHÓM 2: KHẢO SÁT PHÂN PHỐI LỆCH (SKEWED) - ÍT BIN VS NHIỀU BIN ---
+(Làm rõ hiện tượng tranh chấp cập nhật #pragma omp atomic so với Local Histogram)
+
+[Test 2.1 - Dữ liệu lệch 100M, ÍT BIN (16 bin - tranh chấp atomic rất cao), 8 luồng]
+100000000 16 8 5
+skewed
+
+[Test 2.2 - Dữ liệu lệch 100M, SỐ BIN VỪA (64 bin), 8 luồng]
+100000000 64 8 5
+skewed
+
+[Test 2.3 - Dữ liệu lệch 100M, NHIỀU BIN (256 bin), 8 luồng]
+100000000 256 8 5
+skewed
+
+[Test 2.4 - Dữ liệu lệch mức lớn 500M, ÍT BIN (16 bin), 8 luồng]
+500000000 16 8 5
+skewed
+
+
+--- NHÓM 3: KHẢO SÁT THEO SỐ LUỒNG (1, 2, 4, 8) ĐỂ PHÂN TÍCH SPEEDUP & EFFICIENCY ---
+
+[Test 3.1 - Cấu hình 100M, 64 bin, chạy 1 luồng]
+100000000 64 1 5
+skewed
+
+[Test 3.2 - Cấu hình 100M, 64 bin, chạy 2 luồng]
+100000000 64 2 5
+skewed
+
+[Test 3.3 - Cấu hình 100M, 64 bin, chạy 4 luồng]
+100000000 64 4 5
+skewed
+
+[Test 3.4 - Cấu hình 100M, 64 bin, chạy 8 luồng]
+100000000 64 8 5
+skewed
+
+
+--- NHÓM 4: KIỂM THỬ TRƯỜNG HỢP BIÊN & BẮT NGOẠI LỆ (DEFENSIVE TESTS) ---
+
+[Test 4.1 - Biên chia tải: Số phần tử lẻ (số nguyên tố không chia hết cho 4 luồng)]
+10000003 64 4 5
+uniform
+
+[Test 4.2 - Lỗi số bin không hợp lệ (soBin = 0 -> kỳ vọng bắt ngoại lệ an toàn)]
+10000000 0 4 5
+uniform
+
+[Test 4.3 - Lỗi sai tên phân phối (điền 'normal' -> kỳ vọng bắt ngoại lệ an toàn)]
+10000000 256 4 5
+normal
