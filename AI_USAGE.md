@@ -35,16 +35,16 @@
 \- **Commit/issue liên quan:** `50179dc`, `2d94064`, `01ae687`, `62b71c9`
 
 ### 3. Tham khảo cách sinh dữ liệu ngẫu nhiên cố định seed và phân phối lệch
-- **Thời gian:** 23/11/2026
-- **Người sử dụng:** Chu Đức Chính
-- **Công cụ/mô hình:** Gemini
-- **Mục đích:** Tra cứu cách sinh dữ liệu kích thước lớn trong C++, dữ liệu có tính tái lập áp dụng sinh dữ liệu cho phân phối đều (`uniform`) và phân phối lệch (`skewed`).
-- **Prompt hoặc tóm tắt prompt:** `"Trong C++ nên dùng cách nào để sinh mảng số kích thước lớn trong đoạn [0..255] có thể chạy lại nhiều lần vẫn ra đúng dữ liệu cũ; Làm sao sinh được dữ liệu phân phối lệch sao cho 80% phần tử tập trung trong [0..31] để khảo sát tranh chấp atomic"`
-- **Kết quả:** AI đề xuất sử dụng bộ sinh số ngẫu nhiên `std::mt19937_64` (có thể truyền `seed/id` cố định) kết hợp `uniform_real_distribution` để rẽ nhánh xác suất 80%/20% và hai phân phối `uniform_int_distribution` cho khoảng `[0, 31]` và `[0, 255]`.
-- **Phần đã sử dụng:** Cấu trúc khởi tạo `mt19937_64` theo seed cố định và logic phân phối `uniform`/`skewed` trong `sinh_du_lieu.cpp`.
-- **Chỉnh sửa của nhóm:** Tổ chức thành module dùng chung `sinh_du_lieu.h`/`sinh_du_lieu.cpp` cho cả Bài A1 sinh vector số thực và Bài A2 sinh mảng nguyên, bổ sung kiểm tra lỗi biên kích thước và cận giá trị.
-- **Kiểm chứng:** Chạy lặp nhiều lần với cùng seed để xác nhận dữ liệu sinh ra giống hệt nhau; kiểm tra tỷ lệ phần tử thuộc `[0..31]` đạt xấp xỉ 80% ở chế độ `skewed`.
-- **Commit/issue liên quan:** `a82e98a`, `b0da869`, `8404a17`
+\- **Thời gian:** 23/11/2026  
+\- **Người sử dụng:** Chu Đức Chính  
+\- **Công cụ/mô hình:** Gemini  
+\- **Mục đích:** Tra cứu cách sử dụng bộ sinh số ngẫu nhiên `mt19937_64` trong C++ để sinh dữ liệu tái lập được cho cả phân phối đều (`uniform`) và phân phối lệch (`skewed`).  
+\- **Prompt hoặc tóm tắt prompt:** `"Hướng dẫn dùng std::mt19937_64 trong C++ để sinh mảng số nguyên [0..255] cố định seed với phân phối lệch sao cho 80% phần tử tập trung trong [0..31] nhằm khảo sát tranh chấp atomic."`  
+\- **Kết quả:** AI gợi ý kết hợp `uniform_real_distribution` để rẽ nhánh xác suất 80%/20% và hai phân phối `uniform_int_distribution` cho khoảng `[0, 31]` và `[32, 255]`.  
+\- **Phần đã sử dụng:** Cấu trúc khởi tạo `mt19937_64` theo seed cố định và logic phân phối `uniform`/`skewed` trong `sinh_du_lieu.cpp`.  
+\- **Chỉnh sửa của nhóm:** Tổ chức thành module dùng chung `sinh_du_lieu.h`/`sinh_du_lieu.cpp` cho cả Bài A1 sinh vector số thực và Bài A2 sinh mảng nguyên, bổ sung kiểm tra lỗi biên kích thước và cận giá trị.  
+\- **Kiểm chứng:** Chạy lặp nhiều lần với cùng seed để xác nhận dữ liệu sinh ra giống hệt nhau; kiểm tra tỷ lệ phần tử thuộc `[0..31]` đạt xấp xỉ 80% ở chế độ `skewed`.  
+\- **Commit/issue liên quan:** `a82e98a`, `b0da869`, `8404a17`
 
 ### 4. Tối ưu chiến lược lập lịch OpenMP và truy cập bộ nhớ cho Tích vô hướng & Histogram
 \- **Thời gian:** 28/11/2026  
@@ -107,11 +107,6 @@
 \- **Commit/issue liên quan:** Đồng bộ cập nhật bản báo cáo cuối cùng trên nhánh `main` (tệp `BaoCao_LaTeX/main.tex` và `BaoCao_TTSS_Nhom20.pdf`).
 
 ---
-
-## Tuyên bố
-
-Nhóm chịu trách nhiệm về tính đúng đắn, bản quyền, số liệu thực nghiệm và mọi nội dung đã nộp.
-
 
 ## Tuyên bố
 

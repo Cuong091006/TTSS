@@ -35,12 +35,6 @@ TTSS/
 ├── sinh_du_lieu.h                                        # Khai báo bộ sinh dữ liệu ngẫu nhiên cố định seed (mt19937_64)
 ├── sinh_du_lieu.cpp                                      # Cài đặt sinh vector thực (A1) & mảng nguyên uniform/skewed (A2)
 │
-├── BaoCao_LaTeX/                                         # Mã nguồn LaTeX báo cáo cùng logo & biểu đồ
-│   ├── main.tex                                          # Tệp nguồn LaTeX chính biên dịch báo cáo PDF
-│   ├── logo_hust.png                                     # Logo Đại học Bách khoa Hà Nội
-│   ├── logo_fami.png                                     # Logo Khoa Toán - Tin (FaMI 1956)
-│   └── 1..4_*.png                                        # 4 biểu đồ thực nghiệm nhúng trong báo cáo
-│
 ├── Tích vô hướng/                                        # Bài thực hiện chung (A1)
 │   ├── dot_product.h                                     # Khai báo hàm tính tích vô hướng tuần tự & song song
 │   ├── dot_product_tuan_tu.cpp                           # Phiên bản tuần tự bài A1
