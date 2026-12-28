@@ -28,11 +28,18 @@ TTSS/
 ├── README.md                                             # Hướng dẫn biên dịch, chạy và tái lập thực nghiệm
 ├── CONTRIBUTIONS.md                                      # Bảng tổng hợp phân công và đánh giá thành viên
 ├── AI_USAGE.md                                           # Báo cáo công khai quá trình sử dụng AI
+├── BaoCao_TTSS_Nhom20.pdf                                # Báo cáo môn học hoàn chỉnh (xuất từ LaTeX/Overleaf)
 ├── Slide_TTSS_Nhom20.pptx                                # Slide thuyết trình bài tập lớn Nhóm 20
 ├── build_and_run.bat                                     # Script tự động biên dịch, chạy thực nghiệm & xuất CSV
 ├── plot_charts.py                                        # Script Python (matplotlib) vẽ biểu đồ từ kết quả CSV
 ├── sinh_du_lieu.h                                        # Khai báo bộ sinh dữ liệu ngẫu nhiên cố định seed (mt19937_64)
 ├── sinh_du_lieu.cpp                                      # Cài đặt sinh vector thực (A1) & mảng nguyên uniform/skewed (A2)
+│
+├── BaoCao_LaTeX/                                         # Mã nguồn LaTeX báo cáo cùng logo & biểu đồ
+│   ├── main.tex                                          # Tệp nguồn LaTeX chính biên dịch báo cáo PDF
+│   ├── logo_hust.png                                     # Logo Đại học Bách khoa Hà Nội
+│   ├── logo_fami.png                                     # Logo Khoa Toán - Tin (FaMI 1956)
+│   └── 1..4_*.png                                        # 4 biểu đồ thực nghiệm nhúng trong báo cáo
 │
 ├── Tích vô hướng/                                        # Bài thực hiện chung (A1)
 │   ├── dot_product.h                                     # Khai báo hàm tính tích vô hướng tuần tự & song song
@@ -68,13 +75,13 @@ TTSS/
 ## 3. Môi trường thực nghiệm & Yêu cầu công cụ
 
 - **Phần cứng tham chiếu:** CPU 12th Gen Intel(R) Core(TM) i5-12450HX (8 nhân vật lý / 12 luồng xử lý), RAM 12 GB.
-- **Hệ điều hành:** Windows 10 / 11 (x64) hoặc Linux.
+- **Hệ điều hành:** Windows 11 (64-bit).
 - **Trình biên dịch hỗ trợ OpenMP:**
-  - **MinGW-W64 GCC (`g++`)** phiên bản $\ge 11.0$ (thử nghiệm chuẩn trên `g++ 13.2.0`), chuẩn `C++17`, cờ tối ưu `-O2 -fopenmp`.
+  - **MinGW-W64 GCC (`g++`)** phiên bản **`14.2.0`** (chuẩn `C++17`, cờ tối ưu `-O2 -fopenmp`, hỗ trợ **OpenMP 4.5**).
   - Hoặc **Microsoft Visual Studio 2022 (MSVC)** chế độ `Release (x64)` bật hỗ trợ OpenMP (`/O2 /openmp` hoặc `/openmp:llvm`).
 - **Thư viện & nguồn bên ngoài:**
   - Mã nguồn C++ chỉ sử dụng thư viện chuẩn C++17 STL và OpenMP chuẩn (không dùng thư viện C++ bên thứ ba).
-  - Phần vẽ biểu đồ (`plot_charts.py`) sử dụng **Python 3** cùng thư viện **`matplotlib`** (giấy phép PSF / BSD-compatible; cài đặt qua `pip install matplotlib`).
+  - Phần vẽ biểu đồ (`plot_charts.py`) sử dụng **Python `3.13.7`** cùng thư viện **`matplotlib 3.11.2`** (giấy phép PSF / BSD-compatible; cài đặt qua `pip install matplotlib`).
 
 ---
 
